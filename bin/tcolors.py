@@ -81,7 +81,7 @@ def get_xcolors(file=None, prefix=None):
         proc = subprocess.Popen(['cpp', '-P'], stdin=stdin, stdout=subprocess.PIPE)
     xcolors = []
     xcolor_pattern = re.compile(re.escape(prefix) +
-            '(color(\d+)|(foreground)|(background)|(cursorColor))\s*:(.*)$')
+            r'(color(\d+)|(foreground)|(background)|(cursorColor))\s*:(.*)$')
     while True:
         line = proc.stdout.readline()
         if not line:
@@ -126,7 +126,7 @@ def get_term_color(ansi, timeout=1000, retries=5):
     os.write(0, _seqfmt.format(query).encode())
 
     regex = re.compile(
-        '\033\\](\d+;)+rgba?:(([0-9a-f]+)/)?([0-9a-f]+)/([0-9a-f]+)/([0-9a-f]+)\007',
+        '\033' + r'\](\d+;)+rgba?:(([0-9a-f]+)/)?([0-9a-f]+)/([0-9a-f]+)/([0-9a-f]+)' + '\007',
         re.IGNORECASE
     )
     match = None
